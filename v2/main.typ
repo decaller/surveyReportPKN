@@ -303,23 +303,23 @@
     #v(0.3em)
     #grid(
       columns: (1fr,),
-      gutter: 8pt,
+      gutter: 16pt,
       block(
         fill: rgb("#1D3557").lighten(92%),
         stroke: 2pt + rgb("#1D3557"),
-        radius: 10pt, inset: 12pt, width: 100%,
+        radius: 10pt, inset: 20pt, width: 100%,
         [
-          #text(size: 36pt, weight: "bold", fill: rgb("#1D3557"))[🎓 Intensifikasi Coaching]
-          #v(0.2em)
-          #text(size: 25pt, fill: rgb("#1D3557").darken(10%))[Penguatan kapasitas pendidik melalui pelatihan intensif dan komunitas belajar antar lembaga PKN.]
+          #text(size: 44pt, weight: "bold", fill: rgb("#1D3557"))[🎓 Intensifikasi Coaching]
           #v(0.25em)
-          #set list(spacing: 0.3em)
-          #text(size: 25pt, fill: rgb("#1D3557").darken(15%))[
+          #text(size: 30pt, fill: rgb("#1D3557").darken(10%))[Penguatan kapasitas pendidik melalui pelatihan intensif dan komunitas belajar antar lembaga PKN.]
+          #v(0.3em)
+          #set list(spacing: 0.4em)
+          #text(size: 30pt, fill: rgb("#1D3557").darken(15%))[
             - Coaching metodologi *"Bahasa Hati"* untuk guru inti
             - Temu diskusi berkala & *studi banding* antar pimpinan lembaga
             - *Peer learning* komunitas guru PKN lintas wilayah
           ]
-          #v(0.2em)
+          #v(0.25em)
           #stag(rgb("#1D3557"), "Bahasa Hati") #h(6pt)
           #stag(rgb("#1D3557"), "Guru Inti") #h(6pt)
           #stag(rgb("#1D3557"), "Peer Learning") #h(6pt)
@@ -330,19 +330,19 @@
       block(
         fill: rgb("#2A9D8F").lighten(92%),
         stroke: 2pt + rgb("#2A9D8F"),
-        radius: 10pt, inset: 12pt, width: 100%,
+        radius: 10pt, inset: 20pt, width: 100%,
         [
-          #text(size: 36pt, weight: "bold", fill: rgb("#2A9D8F"))[📚 Referensi & Modul]
-          #v(0.2em)
-          #text(size: 25pt, fill: rgb("#2A9D8F").darken(10%))[Penyediaan sumber belajar terstruktur yang memudahkan guru menerapkan PKN secara konsisten di seluruh lembaga.]
+          #text(size: 44pt, weight: "bold", fill: rgb("#2A9D8F"))[📚 Referensi & Modul]
           #v(0.25em)
-          #set list(spacing: 0.3em)
-          #text(size: 25pt, fill: rgb("#2A9D8F").darken(15%))[
+          #text(size: 30pt, fill: rgb("#2A9D8F").darken(10%))[Penyediaan sumber belajar terstruktur yang memudahkan guru menerapkan PKN secara konsisten di seluruh lembaga.]
+          #v(0.3em)
+          #set list(spacing: 0.4em)
+          #text(size: 30pt, fill: rgb("#2A9D8F").darken(15%))[
             - *Modul ajar PKN* berbasis fitrah & adab untuk jenjang SD–SMA
             - *RPP* dan instrumen observasi bakat yang praktis
             - Konten digital edukatif *(YouTube, platform online)* antar lembaga
           ]
-          #v(0.2em)
+          #v(0.25em)
           #stag(rgb("#2A9D8F"), "Modul PKN") #h(6pt)
           #stag(rgb("#2A9D8F"), "RPP Fitrah") #h(6pt)
           #stag(rgb("#2A9D8F"), "Instrumen Bakat") #h(6pt)
@@ -353,19 +353,19 @@
       block(
         fill: rgb("#E76F51").lighten(92%),
         stroke: 2pt + rgb("#E76F51"),
-        radius: 10pt, inset: 12pt, width: 100%,
+        radius: 10pt, inset: 20pt, width: 100%,
         [
-          #text(size: 36pt, weight: "bold", fill: rgb("#E76F51"))[🏠 Program Parenting]
-          #v(0.2em)
-          #text(size: 25pt, fill: rgb("#E76F51").darken(10%))[Menyelaraskan pola asuh di rumah dengan nilai PKN melalui keterlibatan aktif dan terstruktur bersama orang tua.]
+          #text(size: 44pt, weight: "bold", fill: rgb("#E76F51"))[🏠 Program Parenting]
           #v(0.25em)
-          #set list(spacing: 0.3em)
-          #text(size: 25pt, fill: rgb("#E76F51").darken(15%))[
+          #text(size: 30pt, fill: rgb("#E76F51").darken(10%))[Menyelaraskan pola asuh di rumah dengan nilai PKN melalui keterlibatan aktif dan terstruktur bersama orang tua.]
+          #v(0.3em)
+          #set list(spacing: 0.4em)
+          #text(size: 30pt, fill: rgb("#E76F51").darken(15%))[
             - *Kelas parenting* dengan jadwal fleksibel & materi berbasis fitrah
             - Kesepakatan bersama *pengelolaan gadget & disiplin* di rumah
             - Reorientasi dari fokus *akademik kognitif* ke fitrah karakter anak
           ]
-          #v(0.2em)
+          #v(0.25em)
           #stag(rgb("#E76F51"), "Kelas Parenting") #h(6pt)
           #stag(rgb("#E76F51"), "Gadget & Disiplin") #h(6pt)
           #stag(rgb("#E76F51"), "Fitrah Karakter") #h(6pt)
@@ -376,19 +376,19 @@
       block(
         fill: rgb("#F4A261").lighten(92%),
         stroke: 2pt + rgb("#F4A261"),
-        radius: 10pt, inset: 12pt, width: 100%,
+        radius: 10pt, inset: 20pt, width: 100%,
         [
-          #text(size: 36pt, weight: "bold", fill: rgb("#F4A261").darken(15%))[🌱 Program Siswa]
-          #v(0.2em)
-          #text(size: 25pt, fill: rgb("#F4A261").darken(25%))[Memperkuat ekosistem pembelajaran melalui program tematik berbasis bakat sebagai laboratorium PKN yang nyata bagi siswa.]
+          #text(size: 44pt, weight: "bold", fill: rgb("#F4A261").darken(15%))[🌱 Program Siswa]
           #v(0.25em)
-          #set list(spacing: 0.3em)
-          #text(size: 25pt, fill: rgb("#F4A261").darken(30%))[
+          #text(size: 30pt, fill: rgb("#F4A261").darken(25%))[Memperkuat ekosistem pembelajaran melalui program tematik berbasis bakat sebagai laboratorium PKN yang nyata bagi siswa.]
+          #v(0.3em)
+          #set list(spacing: 0.4em)
+          #text(size: 30pt, fill: rgb("#F4A261").darken(30%))[
             - Pembelajaran *alamiah & kepedulian lingkungan* sebagai medium karakter
             - Program *kemandirian berbasis bakat* (ikhwan & akhwat)
             - *Projek bakat siswa* sebagai laboratorium PKN nyata di lapangan
           ]
-          #v(0.2em)
+          #v(0.25em)
           #stag(rgb("#F4A261").darken(10%), "Pembelajaran Alamiah") #h(6pt)
           #stag(rgb("#F4A261").darken(10%), "Kemandirian") #h(6pt)
           #stag(rgb("#F4A261").darken(10%), "Projek Bakat") #h(6pt)
