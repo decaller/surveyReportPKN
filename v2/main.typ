@@ -11,7 +11,8 @@
 
 // --- GROUPED DATA ---
 #let likert-grouped = (
-  (label: "Manfaat Dirasakan", val: 67.95, clr: rgb("#457B9D")),
+  (label: "Manfaat Lembaga",  val: 70.27, clr: rgb("#457B9D")),
+  (label: "Manfaat Keluarga", val: 65.62, clr: rgb("#457B9D")),
   (label: "Tujuan Pend. Islam", val: 68.39, clr: rgb("#1D3557")),
   (label: "Paradigma Fitrah", val: 81.68, clr: rgb("#2A9D8F")),
   (label: "Tafsir & Obs. Bakat", val: 71.46, clr: rgb("#F4A261")),
@@ -20,14 +21,14 @@
 )
 
 #let likert-lengths = likert-grouped.map(r => r.val)
-#let likert-positions = range(likert-grouped.len()).map(i => float(5 - i))
+#let likert-positions = range(likert-grouped.len()).map(i => float(6 - i))
 #let likert-colors = likert-grouped.map(r => r.clr)
-#let likert-y-ticks = range(likert-grouped.len()).map(i => (float(5 - i), likert-grouped.at(i).label))
+#let likert-y-ticks = range(likert-grouped.len()).map(i => (float(6 - i), likert-grouped.at(i).label))
 
 #let likert-annotations = range(likert-grouped.len()).map(i => {
   let r = likert-grouped.at(i)
   let x-val = r.val
-  let y-val = float(5 - i)
+  let y-val = float(6 - i)
   let label-text = str(calc.round(x-val, digits: 1)) + "%"
   lq.place(x-val + 1, y-val, text(size: 9pt, fill: r.clr, weight: "bold", label-text), align: left + horizon)
 })
@@ -134,6 +135,21 @@
 #set block(spacing: box-spacing)
 
 // --- TITLE BAR ---
+#let metric-card(val, label, clr) = {
+  block(
+    fill: color-white,
+    stroke: 1pt + clr,
+    radius: 4pt,
+    inset: (x: 4pt, y: 3pt),
+    width: 100%,
+    align(center, [
+      #text(size: 15pt, weight: "bold", fill: clr)[#val]
+      #v(-10pt)
+      #text(size: 7.5pt, weight: "semibold", fill: color-text-muted)[#upper(label)]
+    ])
+  )
+}
+
 #block(
   fill: color-navy,
   width: 100%,
@@ -162,36 +178,18 @@
 
 #v(box-spacing)
 
-// --- KEY METRICS STRIP ---
-#let metric-card(val, label, clr) = {
-  block(
-    fill: color-white,
-    stroke: 1pt + clr,
-    radius: 4pt,
-    inset: (x: 4pt, y: 3pt),
-    width: 100%,
-    align(center, [
-      #text(size: 15pt, weight: "bold", fill: clr)[#val]
-      #v(-10pt)
-      #text(size: 7.5pt, weight: "semibold", fill: color-text-muted)[#upper(label)]
-    ])
-  )
-}
-
-#grid(
-  columns: (1fr, 1fr, 1fr, 1fr, 1fr),
-  gutter: box-spacing,
-  metric-card("42", "Lembaga", color-navy),
-  metric-card("5.66", "Kesiapan", color-coral),
-  metric-card("5.88", "Penerapan", color-teal),
-  metric-card("78%", "Jenjang SD", color-slate),
-  metric-card("Jabar", "Domisili", color-navy),
-)
-
-#v(box-spacing)
-
 #columns(2, [
   // --- COLUMN 1 ---
+  
+  // --- KEY METRICS ---
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: box-spacing,
+    metric-card("42", "Lembaga", color-navy),
+    metric-card("78%", "Jenjang SD", color-slate),
+    metric-card("Jabar", "Domisili", color-navy),
+  )
+
   #section-card("Ekosistem Lembaga", [
     Kapasitas lembaga (Siswa vs Pendidik) and jenjang:
     
@@ -224,20 +222,21 @@
   ])
 
   #section-card("Refleksi Paradigma", [
-    Indeks relatif pemahaman & implementasi (0-100%):
+    Indeks relatif pemahaman (0-100%):
 
     #v(0.3em)
     #lq.diagram(
       width: 100%,
-      height: 5.2cm,
+      height: 5.8cm,
       xlim: (0, 110),
-      ylim: (-0.5, 5.5),
+      ylim: (-0.5, 6.5),
       xaxis: (ticks: ((0, "0"), (50, "50"), (100, "100"))),
       yaxis: (ticks: likert-y-ticks, subticks: none),
       grid: (stroke: 0.2pt + color-gray-light),
       lq.hbar(likert-lengths, likert-positions, fill: likert-colors, width: 0.7),
       ..likert-annotations
     )
+
 
       ])
 
@@ -334,10 +333,10 @@
           #set list(spacing: 0.8em)
           #set par(leading: 0.4em)
           - Penyusunan *Modul ajar PKN* berbasis fitrah (SD–SMA) sebagai panduan aktivitas harian yang konkret.
-          - Pengembangan *RPP* and instrumen observasi bakat praktis untuk memudahkan guru memetakan potensi anak.
+          - *Bimbingan teknis praktis* (Bimtek) penyusunan RPP and instrumen observasi bakat untuk memudahkan guru.
           - Konten edukasi digital sebagai referensi ajar mandiri.
           #v(4pt)
-          #stag(color-teal, "Modul Fitrah") #h(3pt) #stag(color-teal, "RPP Praktis") #h(3pt) #stag(color-teal, "Instrumen") #h(3pt) #stag(color-teal, "Digital Learning")
+          #stag(color-teal, "Modul Fitrah") #h(3pt) #stag(color-teal, "Bimtek RPP") #h(3pt) #stag(color-teal, "Instrumen") #h(3pt) #stag(color-teal, "Digital Learning")
         ]
       ),
       block(
@@ -350,11 +349,12 @@
           #text(size: 8pt)[Penyelarasan pola asuh rumah dengan nilai PKN.]
           #set list(spacing: 0.8em)
           #set par(leading: 0.4em)
-          - *Kelas parenting* terjadwal untuk menyamakan persepsi adab and fitrah antara guru and orang tua.
+          - *Kelas parenting* dengan jadwal fleksibel untuk menyamakan persepsi adab and fitrah.
+          - Edukasi berkelanjutan melalui *Rapor Observasi Karakter*.
           - Kesepakatan bersama terkait *pengelolaan gadget* and disiplin positif di rumah agar tidak kontradiktif.
-          - Edukasi berkelanjutan melalui rapor fitrah.
+          
           #v(4pt)
-          #stag(color-coral, "Kelas Parenting") #h(3pt) #stag(color-coral, "Gadget & Disiplin") #h(3pt) #stag(color-coral, "Sinergi Rumah")
+          #stag(color-coral, "Jadwal Fleksibel") #h(3pt) #stag(color-coral, "Gadget & Disiplin") #h(3pt) #stag(color-coral, "Sinergi Rumah")
         ]
       ),
       block(
@@ -369,13 +369,16 @@
           #set par(leading: 0.4em)
           - Pembelajaran *alamiah & lingkungan* sebagai medium penguatan iman and tanggung jawab nyata.
           - Program *kemandirian berbasis bakat* (ikhwan/akhwat) untuk mengasah keterampilan hidup fungsional.
-          - Laboratorium projek bakat secara berkala.
+          - Penanaman pemahaman *hal Pra-Nikah* untuk jenjang lanjut.
           #v(4pt)
-          #stag(rgb("#F4A261").darken(10%), "Projek Bakat") #h(3pt) #stag(rgb("#F4A261").darken(10%), "Kemandirian") #h(3pt) #stag(rgb("#F4A261").darken(10%), "Alamiah")
+          #stag(rgb("#F4A261").darken(10%), "Projek Bakat") #h(3pt) #stag(rgb("#F4A261").darken(10%), "Kemandirian") #h(3pt) #stag(rgb("#F4A261").darken(10%), "Pra-Nikah") #h(3pt) #stag(rgb("#F4A261").darken(10%), "Alamiah")
         ]
       ),
     )
   ])
+])
 
-  
+#v(1fr)
+#align(center, [
+  #text(size: 8pt, fill: color-text-muted)[*Pendidikan Karakter Nabawiyah* | Setiap anak terlahir beriman, pembelajar, berbakat dan tumbuh | #link("https://karakternabawiyah.com")]
 ])
